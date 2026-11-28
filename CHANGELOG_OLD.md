@@ -1,4 +1,8 @@
 # Older changes
+## 0.2.0 (2025-02-06)
+
+- (raschy) Dependabot run tracked manually
+
 ## 0.1.4 (2025-01-11)
 
 - (raschy) Error message corrected
