@@ -185,7 +185,7 @@ class Deyeidc extends utils.Adapter {
 			});
 
 			client.on('data', data => {
-				this.onData(data);
+				this.onData(typeof data === 'string' ? Buffer.from(data) : data);
 			});
 		});
 	}
@@ -211,7 +211,9 @@ class Deyeidc extends utils.Adapter {
 						await this.setOfflineDate();
 					}
 				} else if (mb.register > 0) {
-					await this.handlePayload(mb);
+					if (Buffer.isBuffer(mb.modbus)) {
+						await this.handlePayload({ register: mb.register, modbus: mb.modbus });
+					}
 				} else {
 					//other messages
 					this.log.silly(`RESPONSE ${JSON.stringify(mb)}`); // human readable ALL Responses
